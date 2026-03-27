@@ -1,0 +1,50 @@
+import type { Metadata } from 'next'
+import { Orbitron, Space_Grotesk } from 'next/font/google'
+import './globals.css'
+
+const orbitron = Orbitron({
+  subsets: ['latin'],
+  variable: '--font-display',
+})
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-sans-modern',
+})
+
+export const metadata: Metadata = {
+  title: 'IoT Laboratory - Component Management System',
+  description: 'IoT Laboratory management system for tracking components, scenarios, and competition participants',
+  generator: 'v0.app',
+  icons: {
+    icon: [
+      {
+        url: '/icon-light-32x32.png',
+        media: '(prefers-color-scheme: light)',
+      },
+      {
+        url: '/icon-dark-32x32.png',
+        media: '(prefers-color-scheme: dark)',
+      },
+      {
+        url: '/icon.svg',
+        type: 'image/svg+xml',
+      },
+    ],
+    apple: '/apple-icon.png',
+  },
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${spaceGrotesk.variable} ${orbitron.variable} font-sans antialiased`} suppressHydrationWarning>
+        {children}
+      </body>
+    </html>
+  )
+}
